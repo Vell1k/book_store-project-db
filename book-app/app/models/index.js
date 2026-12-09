@@ -96,5 +96,5 @@ db.issue.belongsTo(db.sale, { foreignKey: "saleId" });
 db.employee.hasMany(db.issue, { as: "issuesAsController", foreignKey: "controllerId" });
 db.issue.belongsTo(db.employee, { as: "controller", foreignKey: "controllerId" });
 
-
+require('./references.model.js')(db);
 module.exports = db;
