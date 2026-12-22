@@ -21,6 +21,12 @@ module.exports = app => {
   // Delete all Book
   router.delete("/", controller.deleteAll);
 
+  // Get rubric name for book
+  router.get("/:id/rubricname", controller.getRubricName);
+
+  // Get full rubric object for book
+  router.get("/:id/rubric", controller.getRubric);
+
   app.use('/api/books', router);
   console.log('router for /api/books initialized');
 };

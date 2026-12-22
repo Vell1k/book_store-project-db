@@ -1,3 +1,4 @@
+const { QueryTypes } = require("sequelize");
 const db = require("../models");
 const Entity = db.book;
 const Op = db.Sequelize.Op;
@@ -123,6 +124,56 @@ exports.deleteAll = (req, res) => {
     .catch(err => {
       res.status(500).send({
         message: err.message || "Some error occurred while removing all Book."
+      });
+    });
+};
+
+// 1. Получить название рубрики (категории) для книги с заданным id
+// Вариант со строковой подстановкой ${id}
+exports.getRubricName = (req, res) => {
+  const id = req.params.id;
+
+  db.sequelize.query(
+    `SELECT r.name FROM rubrics r LEFT JOIN books b ON r.id = b.rubric_id WHERE b.id = ${id}`,
+    {
+      type: QueryTypes.SELECT,
+    }
+  )
+    .then(result => {
+      res.send({
+        name: `${result[0] && result[0].name ? result[0].name : 'NO_NAME_ERROR'}`
+      });
+    })
+    .catch(err => {
+      res.status(500).send({
+        message:
+          err.message || "Some error occurred while getting book rubric name."
+      });
+    });
+};
+
+// 2. Получить всю запись о рубрике для книги с заданным id
+// Вариант с параметрами замещения replacements и маппингом на модель 
+exports.getRubric = (req, res) => {
+  const id = req.params.id;
+
+  db.sequelize.query(
+    'SELECT r.* FROM rubrics r LEFT JOIN books b ON r.id = b.rubric_id WHERE b.id = :id',
+    {
+      model: db.rubric,
+      mapToModel: true,
+      replacements: { id: id },
+      type: QueryTypes.SELECT,
+    }
+  )
+    .then(result => {
+      console.log(JSON.stringify(result[0]));
+      res.send(result[0]);
+    })
+    .catch(err => {
+      res.status(500).send({
+        message:
+          err.message || "Some error occurred while getting book rubric."
       });
     });
 };

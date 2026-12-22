@@ -41,6 +41,7 @@ require("./app/routes/sale.routes")(app);
 require("./app/routes/booksale.routes")(app);
 require("./app/routes/payment.routes")(app);
 require("./app/routes/issue.routes")(app);
+require("./app/routes/report.routes")(app);
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}.`);
 });
