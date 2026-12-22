@@ -1,14 +1,9 @@
-Понял, убираю все пометки `⚠️` и `[ВПИСАТЬ ...]`. Ниже — полностью готовый, чистый `README.md`, который можно просто скопировать целиком и вставить в файл без единой правки.
+# Book-APP (book-store)
 
-Скопируй содержимое блока ниже в `C:\CIPU\БД\book-project\README.md`:
+Учебный проект, демонстрирующий взаимодействие веб-приложения на Node.js / Express с базой данных PostgreSQL через ORM Sequelize.  
+Приложение и СУБД разворачиваются в изолированных **Docker-контейнерах**, а интерактивная документация API генерируется автоматически через Swagger UI (OpenAPI 3.0).
 
-```markdown
-# Book-APP (book-project)
-
-Учебный проект, демонстрирующий взаимодействие веб-приложения на **Node.js / Express** с базой данных **PostgreSQL** через ORM **Sequelize**.  
-Приложение и СУБД разворачиваются в изолированных **Docker-контейнерах**, а интерактивная документация API генерируется автоматически через **Swagger UI (OpenAPI 3.0)**.
-
-Проект реализует предметную область книжного магазина и включает **14 сущностей БД**:
+Проект реализует предметную область книжного магазина и включает 14 сущностей БД:
 `rubric`, `publisher`, `author`, `book`, `authorship`, `priceList`, `bookPriceList`, `customer`, `employee`, `sale`, `bookSale`, `payment`, `issue`, `goodsGroup`.
 
 ## Возможности проекта
@@ -32,14 +27,12 @@
 
 1. Клонировать репозиторий:
 
-```bash
-git clone https://github.com/Velilla/book-project.git
+git clone https://github.com/Vell1k/book_store-project-db
 cd book-project
-```
+
 
 2. Создать файл `.env` в корне проекта:
 
-```env
 POSTGRESDB_USER=Velilla
 POSTGRESDB_ROOT_PASSWORD=12131415
 POSTGRESDB_DATABASE=book_store_db
@@ -47,20 +40,14 @@ POSTGRESDB_LOCAL_PORT=5433
 POSTGRESDB_DOCKER_PORT=5432
 NODE_LOCAL_PORT=6868
 NODE_DOCKER_PORT=8080
-```
 
 3. Собрать и запустить контейнеры:
 
-```bash
 docker compose up -d --build
-```
 
-4. Проверить статус и логи:
+4. Проверить статус:
 
-```bash
 docker compose ps
-docker compose logs app --tail=50
-```
 
 В логах должны быть строки `Synced db.` и `Server is running on port 8080.`.
 
@@ -70,19 +57,14 @@ docker compose logs app --tail=50
 
 - Проверка корневого маршрута:
 
-```bash
 curl http://localhost:6868/
-```
 
 - Интерактивная документация Swagger UI:
 
-```text
 http://localhost:6868/api-docs/
-```
 
 - Примеры основных эндпоинтов:
 
-```text
 GET    http://localhost:6868/api/books
 POST   http://localhost:6868/api/books
 GET    http://localhost:6868/api/books/1
@@ -93,22 +75,18 @@ GET    http://localhost:6868/api/books/1/rubricname
 GET    http://localhost:6868/api/books/1/rubric
 GET    http://localhost:6868/api/goodsgroups
 GET    http://localhost:6868/api/reports/books-by-rubric/1
-```
+
 
 - Пример тела POST-запроса для создания книги:
 
-```json
 {
   "title": "Test book 1",
   "rubricId": 1
 }
-```
 
 - Проверка данных в PostgreSQL через контейнер:
 
-```bash
 docker compose exec postgresdb psql -U Velilla -d book_store_db -c "SELECT * FROM goodsgroups;"
-```
 
 ## Вклад
 
@@ -125,29 +103,15 @@ docker compose exec postgresdb psql -U Velilla -d book_store_db -c "SELECT * FRO
 
 ## Лицензия
 
-Учебный проект. Распространяется в образовательных целях (MIT / Educational Use).
+Учебный проект. Распространяется в образовательных целях.
 
 ## Контактная информация
 
 - Автор: Velilla
-- GitHub: https://github.com/Velilla
+- GitHub: https://github.com/Vell1k
 - Вопросы и предложения: раздел **Issues** в репозитории.
 
 ## Благодарности
 
-- [Node.js](https://nodejs.org/)
-- [Express](https://expressjs.com/)
-- [Sequelize](https://sequelize.org/)
-- [PostgreSQL](https://www.postgresql.org/)
-- [Docker](https://www.docker.com/)
-- [Swagger UI Express](https://www.npmjs.com/package/swagger-ui-express)
-- [Swagger JSDoc](https://www.npmjs.com/package/swagger-jsdoc)
+Королев Олег Леонидович
 
-
-После вставки в `README.md` сохрани файл и выполни в PowerShell из корня проекта:
-
-powershell
-cd C:\CIPU\БД\book-project
-git add README.md
-git commit -m "readme added"
-git push origin main
