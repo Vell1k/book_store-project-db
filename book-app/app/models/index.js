@@ -32,9 +32,10 @@ db.sale = require("./sale.model.js")(sequelize, Sequelize);
 db.bookSale = require("./book-sale.model.js")(sequelize, Sequelize);
 db.payment = require("./payment.model.js")(sequelize, Sequelize);
 db.issue = require("./issue.model.js")(sequelize, Sequelize);
-
+db.goodsGroup = require("./goodsgroup.model.js")(sequelize, Sequelize);
 // 2. Вызов файла со связями (все hasMany, belongsTo и т.д. теперь ТОЛЬКО там)
 require('./references.model.js')(db);
+
 
 // 3. Экспорт объекта базы данных
 module.exports = db;
