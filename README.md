@@ -6,6 +6,10 @@
 Проект реализует предметную область книжного магазина и включает 14 сущностей БД:
 `rubric`, `publisher`, `author`, `book`, `authorship`, `priceList`, `bookPriceList`, `customer`, `employee`, `sale`, `bookSale`, `payment`, `issue`, `goodsGroup`.
 
+## Схема базы данных
+
+![Схема БД Book-APP](db-schema.png)
+
 ## Возможности проекта
 
 - Полноценный **CRUD API** (`create`, `findAll`, `findOne`, `update`, `delete`, `deleteAll`) для всех сущностей.
