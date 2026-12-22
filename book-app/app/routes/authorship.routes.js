@@ -1,3 +1,75 @@
+/**
+ * @swagger
+ * /api/authorships:
+ *   post:
+ *     summary: Create Authorship
+ *     tags: [Authorships]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: Authorship created
+ *   get:
+ *     summary: List all Authorship
+ *     tags: [Authorships]
+ *     responses:
+ *       200:
+ *         description: List of Authorship
+ *   delete:
+ *     summary: Delete all Authorship
+ *     tags: [Authorships]
+ *     responses:
+ *       200:
+ *         description: All Authorship deleted
+ * /api/authorships/{id}:
+ *   get:
+ *     summary: Get Authorship by id
+ *     tags: [Authorships]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Authorship found
+ *   put:
+ *     summary: Update Authorship by id
+ *     tags: [Authorships]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: Authorship updated
+ *   delete:
+ *     summary: Delete Authorship by id
+ *     tags: [Authorships]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Authorship deleted
+ */
+
 module.exports = app => {
   const controller = require("../controllers/authorship.controller.js");
 

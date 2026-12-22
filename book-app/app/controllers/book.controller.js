@@ -177,3 +177,28 @@ exports.getRubric = (req, res) => {
       });
     });
 };
+
+// Retrieve all Books with pagination
+exports.findAllPaged = async (req, res) => {
+  const page = parseInt(req.query.page) || 1;
+  const size = parseInt(req.query.size) || 10;
+
+  const offset = (page - 1) * size;
+
+  try {
+    const { count, rows } = await db.book.findAndCountAll({
+      limit: size,
+      offset: offset,
+    });
+
+    res.json({
+      totalItems: count,
+      totalPages: Math.ceil(count / size),
+      currentPage: page,
+      items: rows,
+    });
+  } catch (error) {
+    console.error('Error fetching items:', error);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};

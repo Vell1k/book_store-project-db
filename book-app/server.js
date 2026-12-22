@@ -1,3 +1,5 @@
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsDoc = require('swagger-jsdoc');
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
@@ -26,6 +28,27 @@ app.get("/", (req, res) => {
 });
 
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
+
+// Swagger setup
+const swaggerOptions = {
+  swaggerDefinition: {
+    openapi: '3.0.0',
+    info: {
+      title: 'Book-APP API',
+      version: '1.0.0',
+      description: 'API documentation for book-project',
+    },
+    servers: [
+      {
+        url: 'http://localhost:6868',
+      },
+    ],
+  },
+  apis: ['./app/routes/*.routes.js'], // файлы с аннотациями
+};
+
+const swaggerDocs = swaggerJsDoc(swaggerOptions);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 require("./app/routes/goodsgroup.routes")(app);
 require("./app/routes/rubric.routes")(app);

@@ -1,3 +1,75 @@
+/**
+ * @swagger
+ * /api/booksales:
+ *   post:
+ *     summary: Create BookSale
+ *     tags: [BookSales]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: BookSale created
+ *   get:
+ *     summary: List all BookSale
+ *     tags: [BookSales]
+ *     responses:
+ *       200:
+ *         description: List of BookSale
+ *   delete:
+ *     summary: Delete all BookSale
+ *     tags: [BookSales]
+ *     responses:
+ *       200:
+ *         description: All BookSale deleted
+ * /api/booksales/{id}:
+ *   get:
+ *     summary: Get BookSale by id
+ *     tags: [BookSales]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: BookSale found
+ *   put:
+ *     summary: Update BookSale by id
+ *     tags: [BookSales]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: BookSale updated
+ *   delete:
+ *     summary: Delete BookSale by id
+ *     tags: [BookSales]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: BookSale deleted
+ */
+
 module.exports = app => {
   const controller = require("../controllers/booksale.controller.js");
 

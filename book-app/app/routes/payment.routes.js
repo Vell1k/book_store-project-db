@@ -1,3 +1,75 @@
+/**
+ * @swagger
+ * /api/payments:
+ *   post:
+ *     summary: Create Payment
+ *     tags: [Payments]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: Payment created
+ *   get:
+ *     summary: List all Payment
+ *     tags: [Payments]
+ *     responses:
+ *       200:
+ *         description: List of Payment
+ *   delete:
+ *     summary: Delete all Payment
+ *     tags: [Payments]
+ *     responses:
+ *       200:
+ *         description: All Payment deleted
+ * /api/payments/{id}:
+ *   get:
+ *     summary: Get Payment by id
+ *     tags: [Payments]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Payment found
+ *   put:
+ *     summary: Update Payment by id
+ *     tags: [Payments]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: Payment updated
+ *   delete:
+ *     summary: Delete Payment by id
+ *     tags: [Payments]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Payment deleted
+ */
+
 module.exports = app => {
   const controller = require("../controllers/payment.controller.js");
 

@@ -1,3 +1,75 @@
+/**
+ * @swagger
+ * /api/issues:
+ *   post:
+ *     summary: Create Issue
+ *     tags: [Issues]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: Issue created
+ *   get:
+ *     summary: List all Issue
+ *     tags: [Issues]
+ *     responses:
+ *       200:
+ *         description: List of Issue
+ *   delete:
+ *     summary: Delete all Issue
+ *     tags: [Issues]
+ *     responses:
+ *       200:
+ *         description: All Issue deleted
+ * /api/issues/{id}:
+ *   get:
+ *     summary: Get Issue by id
+ *     tags: [Issues]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Issue found
+ *   put:
+ *     summary: Update Issue by id
+ *     tags: [Issues]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: Issue updated
+ *   delete:
+ *     summary: Delete Issue by id
+ *     tags: [Issues]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Issue deleted
+ */
+
 module.exports = app => {
   const controller = require("../controllers/issue.controller.js");
 

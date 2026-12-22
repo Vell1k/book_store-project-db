@@ -1,3 +1,75 @@
+/**
+ * @swagger
+ * /api/customers:
+ *   post:
+ *     summary: Create Customer
+ *     tags: [Customers]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: Customer created
+ *   get:
+ *     summary: List all Customer
+ *     tags: [Customers]
+ *     responses:
+ *       200:
+ *         description: List of Customer
+ *   delete:
+ *     summary: Delete all Customer
+ *     tags: [Customers]
+ *     responses:
+ *       200:
+ *         description: All Customer deleted
+ * /api/customers/{id}:
+ *   get:
+ *     summary: Get Customer by id
+ *     tags: [Customers]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Customer found
+ *   put:
+ *     summary: Update Customer by id
+ *     tags: [Customers]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *     responses:
+ *       200:
+ *         description: Customer updated
+ *   delete:
+ *     summary: Delete Customer by id
+ *     tags: [Customers]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Customer deleted
+ */
+
 module.exports = app => {
   const controller = require("../controllers/customer.controller.js");
 

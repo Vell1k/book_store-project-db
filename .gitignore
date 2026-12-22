@@ -1,0 +1,16 @@
+﻿# dependencies
+node_modules/
+book-app/node_modules/
+
+# env
+.env
+book-app/.env
+
+# logs
+*.log
+npm-debug.log*
+build.log
+
+# system
+.DS_Store
+Thumbs.db
