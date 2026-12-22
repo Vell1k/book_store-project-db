@@ -31,29 +31,36 @@
 
 1. Клонировать репозиторий:
 
-git clone https://github.com/Vell1k/book_store-project-db
-cd book-project
-
+   ```bash
+   git clone https://github.com/Vell1k/book_store-project-db
+   cd book-project
+   ```
 
 2. Создать файл `.env` в корне проекта:
 
-POSTGRESDB_USER=Velilla
-POSTGRESDB_ROOT_PASSWORD=12131415
-POSTGRESDB_DATABASE=book_store_db
-POSTGRESDB_LOCAL_PORT=5433
-POSTGRESDB_DOCKER_PORT=5432
-NODE_LOCAL_PORT=6868
-NODE_DOCKER_PORT=8080
+   ```env
+   POSTGRESDB_USER=Velilla
+   POSTGRESDB_ROOT_PASSWORD=12131415
+   POSTGRESDB_DATABASE=book_store_db
+   POSTGRESDB_LOCAL_PORT=5433
+   POSTGRESDB_DOCKER_PORT=5432
+   NODE_LOCAL_PORT=6868
+   NODE_DOCKER_PORT=8080
+   ```
 
 3. Собрать и запустить контейнеры:
 
-docker compose up -d --build
+   ```bash
+   docker compose up -d --build
+   ```
 
 4. Проверить статус:
 
-docker compose ps
+   ```bash
+   docker compose ps
+   ```
 
-В логах должны быть строки `Synced db.` и `Server is running on port 8080.`.
+   В логах должны быть строки `Synced db.` и `Server is running on port 8080.`.
 
 ## Использование
 
@@ -61,36 +68,45 @@ docker compose ps
 
 - Проверка корневого маршрута:
 
-curl http://localhost:6868/
+  ```bash
+  curl http://localhost:6868/
+  ```
 
 - Интерактивная документация Swagger UI:
 
-http://localhost:6868/api-docs/
+  ```text
+  http://localhost:6868/api-docs/
+  ```
 
 - Примеры основных эндпоинтов:
 
-GET    http://localhost:6868/api/books
-POST   http://localhost:6868/api/books
-GET    http://localhost:6868/api/books/1
-PUT    http://localhost:6868/api/books/1
-DELETE http://localhost:6868/api/books/1
-GET    http://localhost:6868/api/books/paged?page=1&size=5
-GET    http://localhost:6868/api/books/1/rubricname
-GET    http://localhost:6868/api/books/1/rubric
-GET    http://localhost:6868/api/goodsgroups
-GET    http://localhost:6868/api/reports/books-by-rubric/1
-
+  ```http
+  GET    http://localhost:6868/api/books
+  POST   http://localhost:6868/api/books
+  GET    http://localhost:6868/api/books/1
+  PUT    http://localhost:6868/api/books/1
+  DELETE http://localhost:6868/api/books/1
+  GET    http://localhost:6868/api/books/paged?page=1&size=5
+  GET    http://localhost:6868/api/books/1/rubricname
+  GET    http://localhost:6868/api/books/1/rubric
+  GET    http://localhost:6868/api/goodsgroups
+  GET    http://localhost:6868/api/reports/books-by-rubric/1
+  ```
 
 - Пример тела POST-запроса для создания книги:
 
-{
-  "title": "Test book 1",
-  "rubricId": 1
-}
+  ```json
+  {
+    "title": "Test book 1",
+    "rubricId": 1
+  }
+  ```
 
 - Проверка данных в PostgreSQL через контейнер:
 
-docker compose exec postgresdb psql -U Velilla -d book_store_db -c "SELECT * FROM goodsgroups;"
+  ```bash
+  docker compose exec postgresdb psql -U Velilla -d book_store_db -c "SELECT * FROM goodsgroups;"
+  ```
 
 ## Вклад
 
@@ -118,4 +134,3 @@ docker compose exec postgresdb psql -U Velilla -d book_store_db -c "SELECT * FRO
 ## Благодарности
 
 Королев Олег Леонидович
-
